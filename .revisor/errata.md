@@ -1,0 +1,1 @@
+- a3a9365: as versões fixadas são as de naabu, dnsx, tlsx, alterx, uncover, vulnx, trufflehog e impacket; a base `kalilinux/kali-rolling` (sem digest), os pacotes apt (inclusive o `gitleaks`) e as faixas de `docker/requirements-web.txt` não têm versão fixa.

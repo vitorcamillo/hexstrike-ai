@@ -24,6 +24,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       golang-go libpcap-dev gitleaks wordlists \
  && rm -rf /var/lib/apt/lists/*
 
+# Com setcap presente, o postinst do nmap grava cap_net_admin+eip no binário e o
+# exec falha com EPERM, pois hexstrike.sh descarta NET_ADMIN. Como root, o nmap
+# já recebe NET_RAW do container e não precisa de file capabilities.
+RUN if command -v setcap >/dev/null; then \
+      getcap /usr/bin/nmap /usr/lib/nmap/nmap 2>/dev/null \
+        | awk '/cap_net_admin/ {print $1}' | xargs -r -n1 setcap -r; \
+    fi
+
 # Wordlists: garante rockyou descompactado e caminhos usados como default
 # pelas tools (dirsearch/api/x8 apontam para arquivos do SecLists).
 RUN gunzip -kf /usr/share/wordlists/rockyou.txt.gz \

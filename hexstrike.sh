@@ -25,6 +25,12 @@ check_container() {
     echo "✗ container '$NAME' está na rede '$got', não em '$NETWORK'; recrie-o ('$0 rm' descarta o que foi instalado nele; depois '$0 start')" >&2
     exit 1
   fi
+  # `docker network connect` não muda o NetworkMode: confere também as redes ligadas.
+  got=$(docker inspect -f '{{range $n, $c := .NetworkSettings.Networks}}{{$n}} {{end}}' "$NAME")
+  if [ "$got" != "$NETWORK " ]; then
+    echo "✗ container '$NAME' ligado às redes '$got', esperado só '$NETWORK'; desligue as demais ('docker network disconnect <rede> $NAME') ou recrie-o ('$0 rm' descarta o que foi instalado nele; depois '$0 start')" >&2
+    exit 1
+  fi
   # O Docker pode gravar as caps com prefixo CAP_ e em outra ordem.
   got=$(docker inspect -f '{{.HostConfig.Privileged}} {{.HostConfig.CapDrop}} {{.HostConfig.CapAdd}} {{.HostConfig.SecurityOpt}}' "$NAME")
   got=${got//CAP_/}
