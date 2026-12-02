@@ -40,6 +40,7 @@ import venv
 import zipfile
 from pathlib import Path
 from flask import Flask, request, jsonify
+from werkzeug.exceptions import BadRequest
 import psutil
 import signal
 import requests
@@ -9523,7 +9524,7 @@ def format_tool_output():
         success = data.get('success', True)
 
         # Format tool output
-        formatted_output = ModernVisualEngine.format_tool_output(tool, output, success)
+        formatted_output = CVEIntelligenceManager.format_tool_output(tool, output, success)
 
         return jsonify({
             "success": True,
@@ -9531,6 +9532,8 @@ def format_tool_output():
             "timestamp": datetime.now().isoformat()
         })
 
+    except BadRequest:
+        return jsonify({"error": "Invalid JSON"}), 400
     except Exception as e:
         logger.error(f"💥 Error formatting tool output: {str(e)}")
         return jsonify({"error": f"Server error: {str(e)}"}), 500
