@@ -9030,7 +9030,8 @@ def health_check():
 
     network_tools = [
         "rustscan", "masscan", "autorecon", "nbtscan", "arp-scan", "responder",
-        "nxc", "enum4linux-ng", "rpcclient", "enum4linux"
+        "nxc", "enum4linux-ng", "rpcclient", "enum4linux",
+        "naabu", "dnsx", "tlsx"
     ]
 
     web_security_tools = [
@@ -9040,7 +9041,7 @@ def health_check():
     ]
 
     vuln_scanning_tools = [
-        "nuclei", "wpscan", "graphql-scanner", "jwt-analyzer"
+        "nuclei", "wpscan", "graphql-scanner", "jwt-analyzer", "vulnx"
     ]
 
     password_tools = [
@@ -9067,7 +9068,7 @@ def health_check():
     osint_tools = [
         "amass", "subfinder", "fierce", "dnsenum", "theharvester", "sherlock",
         "social-analyzer", "recon-ng", "maltego", "spiderfoot", "shodan-cli",
-        "censys-cli", "have-i-been-pwned"
+        "censys-cli", "have-i-been-pwned", "alterx", "uncover"
     ]
 
     exploitation_tools = [
@@ -9084,8 +9085,10 @@ def health_check():
 
     additional_tools = [
         "smbmap", "volatility", "sleuthkit", "autopsy", "evil-winrm",
-        "paramspider", "airmon-ng", "airodump-ng", "aireplay-ng", "aircrack-ng",
-        "msfvenom", "msfconsole", "graphql-scanner", "jwt-analyzer"
+        "airmon-ng", "airodump-ng", "aireplay-ng", "aircrack-ng",
+        "msfvenom", "msfconsole",
+        "secretsdump.py", "GetUserSPNs.py", "wmiexec.py", "atexec.py",
+        "gitleaks", "trufflehog"
     ]
 
     all_tools = (
@@ -17286,4 +17289,4 @@ if __name__ == "__main__":
         if line.strip():
             logger.info(line)
 
-    app.run(host="0.0.0.0", port=API_PORT, debug=DEBUG_MODE)
+    app.run(host=API_HOST, port=API_PORT, debug=DEBUG_MODE)
